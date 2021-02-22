@@ -59,3 +59,38 @@ def test_check_{{ MODULENAME }}(item, params, section, result):
 
 ```
 
+## Wato Plugins (tests/unit/web/plugin/wato/test_{{ MODULENAME }}.py)
+```python
+#!/usr/bin/env python3
+# -*- encoding: utf-8; py-indent-offset: 4 -*-
+
+import pytest  # type: ignore[import]
+import {{ MODULENAME }}
+
+
+@pytest.fixture
+def vs():
+    return {{ MODULENAME }}._parameter_valuespec_{{ VSNAME }}()
+
+@pytest.mark.parametrize('data', [
+    ({'states': []}),
+])
+def test_validate_datatype(self, vs, data):
+    assert vs.validate_datatype(data, '') is None
+
+@pytest.mark.parametrize('input, output', [
+    ({'states': []}, {'states': {}}),
+])
+def test_transform_value(self, vs, input, output):
+    assert vs.transform_value(input) == output
+
+```
+### Requirement (tests/unit/web/conftest.py)
+```python
+#!/usr/bin/env python3
+# -*- encoding: utf-8; py-indent-offset: 4 -*-
+
+import sys
+from pathlib import Path
+sys.path.append(str(Path(*Path(__file__).parts[:-4], 'web', 'plugins', 'wato')))
+```
