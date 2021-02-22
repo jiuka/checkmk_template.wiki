@@ -1,6 +1,6 @@
 Boilerplate to implement [pytest](https://pytest.org) unit tests for Checkmk Extensions
 
-## Agent Based
+## Agent Based (tests/unit/agent_based/test_{{ MODULENAME }}.py)
 ```python
 #!/usr/bin/env python3
 # -*- encoding: utf-8; py-indent-offset: 4 -*-
